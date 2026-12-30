@@ -1,0 +1,73 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Colours by role. The dark values replace them in one place. */
+:root {
+  color-scheme: light;
+  --page: #f3f5f4;
+  --card: #ffffff;
+  --ink: #17211d;
+  --muted: #56635d;
+  --line: #d9e0dc;
+  --brand: #0c4a3a;
+  --accent: #0b6b50;
+  --danger: #b42324;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --series-7: #6a4ce2;
+  --series-8: #ec4647;
+  --series-other: #8b9590;
+}
+.dark {
+  color-scheme: dark;
+  --page: #0e1412;
+  --card: #18211e;
+  --ink: #eaf0ed;
+  --muted: #a3b0aa;
+  --line: #313d38;
+  --brand: #0b3a2e;
+  --accent: #6fd3b1;
+  --danger: #ff9b97;
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+  --series-7: #9887ef;
+  --series-8: #eb6263;
+  --series-other: #7f8a85;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+}
+
+@layer base {
+  body { @apply bg-page text-ink antialiased; }
+  h1 { @apply text-2xl font-bold tracking-tight md:text-3xl; }
+  h2 { @apply text-lg font-semibold; }
+  button, select, a { @apply cursor-pointer; }
+  button:disabled { @apply cursor-default opacity-50; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-accent; }
+}
+
+@layer components {
+  .card { @apply rounded-xl border border-line bg-card p-4 md:p-5; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center rounded-lg border border-line bg-card px-4 font-medium hover:border-accent; }
+  .btn-primary { @apply border-transparent bg-brand text-white hover:border-transparent hover:opacity-90 dark:bg-accent dark:text-page; }
+  .input { @apply min-h-11 w-full min-w-0 rounded-lg border border-line bg-card px-3 text-base; }
+  .icon-btn { @apply grid size-11 shrink-0 place-items-center rounded-lg text-muted hover:text-ink; }
+}

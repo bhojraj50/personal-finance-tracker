@@ -1,0 +1,19 @@
+# Render reads this file to create the API: New > Blueprint, then choose this repository.
+services:
+  - type: web
+    name: finance-tracker-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.24.0
+      - key: MONGO_URI
+        sync: false # Render asks for it
+      - key: CLIENT_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
